@@ -171,8 +171,6 @@ yarn-error.log*
 pnpm-debug.log*
 
 # Data / models (large artifacts)
-data/
-datasets/
 *.csv
 *.parquet
 *.feather
