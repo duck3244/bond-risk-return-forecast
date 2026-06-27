@@ -1,0 +1,29 @@
+# 검증 환경: conda env py311_pt (Python 3.11). 기존 환경 재사용(신규 env 생성 금지).
+# --- core (M1~M5 필수) ---
+pandas>=2.0
+numpy>=1.24
+scipy>=1.10           # 포트폴리오 최적화(SLSQP)
+scikit-learn>=1.3
+pyyaml>=6.0
+matplotlib>=3.7
+python-dotenv>=1.0   # backend/.env 에서 ECOS_API_KEY 로드
+requests>=2.28       # ECOS Open API HTTP 호출
+
+# --- 데이터 수집 (선택, 네트워크 필요) ---
+# pykrx: KRX/Naver 스크래핑 — 비공식 API, 데이터 저작권 제공처 귀속.
+#        미설치/오프라인 시 합성 패널로 자동 폴백.
+pykrx>=1.0
+pyarrow>=14.0         # parquet 캐시
+
+# --- M3 딥러닝 수익률곡선(DLNS/LSTM) — 선택 ---
+torch>=2.0
+
+# --- app (M6-B 대시보드) ---
+fastapi>=0.110
+uvicorn>=0.24
+streamlit>=1.28
+plotly>=5.17        # 대시보드 차트
+httpx>=0.25         # FastAPI TestClient
+
+# --- test ---
+pytest>=7.0

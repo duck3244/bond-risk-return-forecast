@@ -1,0 +1,24 @@
+seed: 42
+
+data:
+  # pykrx get_otc_treasury_yields 가 반환하는 국고채 만기(년)
+  treasury_maturities: [1, 3, 5, 10, 20, 30]
+  corporate_grades: ["AA-", "BBB-"]
+  start: "2015-01-01"
+  end: "2024-12-31"
+  # true=오프라인 합성 패널 / false=pykrx 실데이터 시도 후 실패 시 합성 폴백
+  use_synthetic: true
+  cache_dir: "data/cache"
+
+risk:
+  rf_annual: 0.025        # 무위험(국고채 단기) 연율
+  periods_per_year: 252   # 일별 영업일
+  var_alpha: 0.05         # VaR/CVaR 꼬리 확률
+
+ecos:
+  # 한국은행 ECOS Open API 인증키.
+  # 권장: 키는 backend/.env 에 ECOS_API_KEY=... 로 입력(환경변수가 이 값을 덮어씀).
+  #       .env 사용 시 아래는 빈칸으로 두세요(키를 저장소에 커밋하지 않기 위함).
+  # 대안: 아래에 직접 입력해도 동작합니다(개인 로컬 전용).
+  api_key: ""             # 예: "ABCDE12345FGHIJ67890" 또는 .env 사용 시 빈칸
+  base_url: "https://ecos.bok.or.kr/api"
